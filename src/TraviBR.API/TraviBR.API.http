@@ -1,0 +1,6 @@
+@TraviBR.API_HostAddress = http://localhost:5062
+
+GET {{TraviBR.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

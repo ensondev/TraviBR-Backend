@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TraviBR.API/TraviBR.API.csproj" />
+    <Project Path="src/TraviBR.Application/TraviBR.Application.csproj" />
+    <Project Path="src/TraviBR.Domain/TraviBR.Domain.csproj" />
+    <Project Path="src/TraviBR.Infrastructure/TraviBR.Infrastructure.csproj" />
+  </Folder>
+</Solution>
