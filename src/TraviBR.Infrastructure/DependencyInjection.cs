@@ -3,6 +3,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TraviBR.Infrastructure.Persistence.Context;
+using TraviBR.Application.Interfaces;
+using TraviBR.Infrastructure.Security;
+using TraviBR.Infrastructure.Persistence.Repositories;
+using TraviBR.Application.Features.Authentication.Services;
 
 namespace TraviBR.Infrastructure;
 
@@ -17,6 +21,13 @@ public static class DependencyInjection
                 configuration.GetConnectionString("DefaultConnection")
             )
         );
+
+        services.AddScoped<IPasswordHashService, PasswordHashService>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
+
+        services.AddScoped<RegisterUserService>();
+        services.AddScoped<LoginUserService>();
 
         return services;
     }

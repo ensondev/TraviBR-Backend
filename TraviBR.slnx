@@ -5,4 +5,7 @@
     <Project Path="src/TraviBR.Domain/TraviBR.Domain.csproj" />
     <Project Path="src/TraviBR.Infrastructure/TraviBR.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TraviBR.Tests/TraviBR.Tests.csproj" />
+  </Folder>
 </Solution>
