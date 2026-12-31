@@ -82,6 +82,34 @@ namespace TraviBR.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TraviBR.Domain.Entities.CompanyUser", b =>
+                {
+                    b.Property<Guid>("IdCompanyUser")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<Guid>("IdCompany")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("IdRole")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("IdUser")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("IdCompanyUser");
+
+                    b.HasIndex("IdCompany");
+
+                    b.HasIndex("IdRole");
+
+                    b.HasIndex("IdUser")
+                        .IsUnique();
+
+                    b.ToTable("CompanyUsers", (string)null);
+                });
+
             modelBuilder.Entity("TraviBR.Domain.Entities.Role", b =>
                 {
                     b.Property<int>("IdRole")
@@ -188,6 +216,33 @@ namespace TraviBR.Infrastructure.Persistence.Migrations
                     b.Navigation("CreatedByUser");
 
                     b.Navigation("ParentCompany");
+                });
+
+            modelBuilder.Entity("TraviBR.Domain.Entities.CompanyUser", b =>
+                {
+                    b.HasOne("TraviBR.Domain.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("IdCompany")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TraviBR.Domain.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("IdRole")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TraviBR.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("TraviBR.Domain.Entities.Company", b =>

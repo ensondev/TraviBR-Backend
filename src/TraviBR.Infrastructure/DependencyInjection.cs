@@ -7,6 +7,8 @@ using TraviBR.Application.Interfaces;
 using TraviBR.Infrastructure.Security;
 using TraviBR.Infrastructure.Persistence.Repositories;
 using TraviBR.Application.Features.Authentication.Services;
+using TraviBR.Application.Features.Companies.Services;
+using TraviBR.Application.Features.CompanyUsers.Services;
 
 namespace TraviBR.Infrastructure;
 
@@ -28,6 +30,17 @@ public static class DependencyInjection
 
         services.AddScoped<RegisterUserService>();
         services.AddScoped<LoginUserService>();
+
+        services.AddScoped<ICompanyRepository, CompanyRepository>();
+        services.AddScoped<CreateCompanyService>();
+        services.AddScoped<GetCompanyService>();
+        services.AddScoped<UpdateCompanyService>();
+
+        services.AddScoped<ICompanyUserRepository, CompanyUserRepository>();
+        services.AddScoped<SearchUserService>();
+        services.AddScoped<AssociateCompanyUserService>();
+        services.AddScoped<GetCompanyUsersService>();
+        services.AddScoped<UpdateCompanyUserRoleService>();
 
         return services;
     }
